@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AquaSmart Pro — Smart Water Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">💧</div>
+        <h1>AquaSmart <span class="pro">Pro</span></h1>
+      </div>
+      <nav>
+        <button id="resetBtn" class="ghost">Reset</button>
+        <button id="shareBtn" class="accent">Save Result</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel hero">
+        <div class="hero-left">
+          <h2>How much water do you REALLY use?</h2>
+          <p class="muted">Enter a few daily habits — get a visual, surprising estimate and personalized tips.</p>
+          <div class="kpi">
+            <div>
+              <div class="knum" id="estLiters">--</div>
+              <div class="klabel">Estimated liters / day (approx.)</div>
+            </div>
+            <div>
+              <div class="knum" id="score">--</div>
+              <div class="klabel">Eco Score</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <!-- SVG tank -->
+          <div class="tank-wrap">
+            <svg id="tankSvg" viewBox="0 0 200 300" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <clipPath id="tankClip">
+                  <rect x="30" y="30" width="140" height="240" rx="14" />
+                </clipPath>
+                <linearGradient id="waterGrad" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#00e6ff"/>
+                  <stop offset="100%" stop-color="#0077ff"/>
+                </linearGradient>
+              </defs>
+
+              <rect x="25" y="25" width="150" height="250" rx="18" fill="none" stroke="#2b3b53" stroke-width="4" />
+              <g clip-path="url(#tankClip)">
+                <g id="waves" transform="translate(0,200)">
+                  <path id="wavePath" d="" fill="url(#waterGrad)"></path>
+                </g>
+              </g>
+
+              <text id="tankPercent" x="100" y="170" text-anchor="middle" class="tank-text">--%</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel controls">
+        <h3>Daily habits (choose honestly)</h3>
+        <form id="inputForm">
+          <div class="row">
+            <label>Shower time (minutes)</label>
+            <input type="range" id="shower" min="0" max="30" value="8" />
+            <output id="showerVal">8</output>
+          </div>
+
+          <div class="row">
+            <label>Tap open while brushing (minutes total)</label>
+            <input type="range" id="brushing" min="0" max="10" value="2" />
+            <output id="brushVal">2</output>
+          </div>
+
+          <div class="row">
+            <label>Plastic bottles used per day</label>
+            <input type="range" id="bottles" min="0" max="10" value="1" />
+            <output id="bottlesVal">1</output>
+          </div>
+
+          <div class="row">
+            <label>Watering plants / garden (minutes)</label>
+            <input type="range" id="garden" min="0" max="60" value="10" />
+            <output id="gardenVal">10</output>
+          </div>
+
+          <div class="actions">
+            <button type="button" id="revealBtn" class="accent big">Reveal My Result</button>
+            <button type="button" id="tipsBtn" class="ghost">Get Smart Tips</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel result" id="resultPanel" aria-hidden="true">
+        <h3 id="headline">Your Water Snapshot</h3>
+        <p id="resultText" class="muted">—</p>
+
+        <ul id="personalTips" class="tipsList"></ul>
+      </section>
+    </main>
+
+    <footer>
+      <small>Designed for the Young Innovator Competition • AquaSmart Pro • 2025</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
